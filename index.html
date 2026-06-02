@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareSlot Hospital Appointments</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <span class="brand-mark">+</span>
+        <div>
+          <strong>CareSlot</strong>
+          <span>Hospital bookings</span>
+        </div>
+      </div>
+      <nav class="nav-tabs" aria-label="Sections">
+        <button class="nav-tab active" type="button" data-view="booking">Booking</button>
+        <button class="nav-tab" type="button" data-view="doctors">Doctors</button>
+        <button class="nav-tab" type="button" data-view="admin">Admin</button>
+      </nav>
+      <div class="sidebar-stat">
+        <span>Today</span>
+        <strong id="todayCount">0</strong>
+        <small>appointments</small>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Appointment desk</p>
+          <h1>Hospital Appointment Booking System</h1>
+        </div>
+        <div class="quick-search">
+          <label for="globalSearch">Search records</label>
+          <input id="globalSearch" type="search" placeholder="Patient, doctor, department">
+        </div>
+      </header>
+
+      <section class="view active" id="bookingView">
+        <div class="booking-grid">
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Step 1</p>
+                <h2>Patient Registration</h2>
+              </div>
+              <span class="pill" id="patientCount">0 patients</span>
+            </div>
+            <form id="patientForm" class="form-grid">
+              <label>
+                Full name
+                <input name="name" required placeholder="Asha Mehta">
+              </label>
+              <label>
+                Age
+                <input name="age" required min="1" max="120" type="number" placeholder="34">
+              </label>
+              <label>
+                Phone
+                <input name="phone" required pattern="[0-9+\-\s]{7,15}" placeholder="+91 98765 43210">
+              </label>
+              <label>
+                Email
+                <input name="email" type="email" placeholder="patient@example.com">
+              </label>
+              <label class="span-2">
+                Reason for visit
+                <textarea name="reason" required rows="3" placeholder="Fever, follow-up, consultation"></textarea>
+              </label>
+              <button class="primary-action span-2" type="submit">Register Patient</button>
+            </form>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Step 2</p>
+                <h2>Check Availability</h2>
+              </div>
+              <span class="pill" id="slotCount">0 slots</span>
+            </div>
+            <div class="availability-controls">
+              <label>
+                Department
+                <select id="departmentFilter"></select>
+              </label>
+              <label>
+                Preferred date
+                <input id="datePicker" type="date">
+              </label>
+            </div>
+            <div class="slots" id="slotList" aria-live="polite"></div>
+          </section>
+
+          <section class="panel wide">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Step 3</p>
+                <h2>Appointment Booking</h2>
+              </div>
+              <span class="pill" id="selectedSlotLabel">No slot selected</span>
+            </div>
+            <form id="appointmentForm" class="form-grid appointment-form">
+              <label>
+                Patient
+                <select id="patientSelect" name="patientId" required></select>
+              </label>
+              <label>
+                Doctor
+                <input id="doctorInput" name="doctor" readonly placeholder="Select a free slot">
+              </label>
+              <label>
+                Date
+                <input id="appointmentDate" name="date" readonly placeholder="Select a free slot">
+              </label>
+              <label>
+                Time
+                <input id="appointmentTime" name="time" readonly placeholder="Select a free slot">
+              </label>
+              <label class="span-2">
+                Notes
+                <textarea name="notes" rows="2" placeholder="Insurance, preferred language, referral details"></textarea>
+              </label>
+              <button class="primary-action span-2" type="submit">Book Appointment</button>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="doctorsView">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Directory</p>
+            <h2>Doctor List</h2>
+          </div>
+          <select id="doctorDepartmentFilter" aria-label="Filter doctors by department"></select>
+        </div>
+        <div class="doctor-grid" id="doctorGrid"></div>
+      </section>
+
+      <section class="view" id="adminView">
+        <div class="dashboard-grid">
+          <section class="metric">
+            <span>Registered Patients</span>
+            <strong id="metricPatients">0</strong>
+          </section>
+          <section class="metric">
+            <span>Booked Appointments</span>
+            <strong id="metricAppointments">0</strong>
+          </section>
+          <section class="metric">
+            <span>Free Slots Today</span>
+            <strong id="metricSlots">0</strong>
+          </section>
+        </div>
+        <section class="panel table-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Operations</p>
+              <h2>Admin Dashboard</h2>
+            </div>
+            <button class="secondary-action" id="clearDemo" type="button">Reset Demo Data</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Patient</th>
+                  <th>Doctor</th>
+                  <th>Department</th>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="appointmentTable"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
